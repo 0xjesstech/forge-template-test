@@ -6,12 +6,12 @@ import { ERC20 } from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import { SafeERC20 } from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import { Math } from "@openzeppelin/contracts/utils/math/Math.sol";
 
-/// @title AMM — constant-product (x·y=k) pool with 0.3 % swap fee
+/// @title AMM — constant-product (x·y=k) pool with 0.5 % swap fee
 /// @notice Supports two ERC-20 tokens. LP shares are minted as ERC-20.
 contract AMM is ERC20 {
     using SafeERC20 for IERC20;
 
-    uint256 private constant FEE_NUMERATOR = 997;
+    uint256 private constant FEE_NUMERATOR = 995;
     uint256 private constant FEE_DENOMINATOR = 1000;
     uint256 private constant MINIMUM_LIQUIDITY = 1000;
 
@@ -118,7 +118,7 @@ contract AMM is ERC20 {
 
         inToken.safeTransferFrom(msg.sender, address(this), amountIn);
 
-        // x · y = k  with 0.3 % fee taken on input
+        // x · y = k  with 0.5 % fee taken on input
         uint256 amountInWithFee = amountIn * FEE_NUMERATOR;
         amountOut = (amountInWithFee * reserveOut) / (reserveIn * FEE_DENOMINATOR + amountInWithFee);
 

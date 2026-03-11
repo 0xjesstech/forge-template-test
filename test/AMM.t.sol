@@ -116,7 +116,7 @@ contract AMMTest is Test {
 
         assertEq(received, expected);
         assertGt(received, 0);
-        // 0.3% fee means output < input for equal reserves
+        // 0.5% fee means output < input for equal reserves
         assertLt(received, 1_000e18);
     }
 
@@ -151,7 +151,7 @@ contract AMMTest is Test {
 
     // ── Fee Accuracy ─────────────────────────────────────────────────
 
-    function test_FeeIsApproximatelyPointThreePercent() public {
+    function test_FeeIsApproximatelyPointFivePercent() public {
         vm.prank(alice);
         amm.addLiquidity(50_000e18, 50_000e18);
 
@@ -159,9 +159,9 @@ contract AMMTest is Test {
         uint256 amountIn = 1e18;
         uint256 amountOut = amm.getAmountOut(address(tokenA), amountIn);
 
-        // With negligible price impact, output ≈ amountIn * 0.997
+        // With negligible price impact, output ≈ amountIn * 0.995
         // Allow 0.1 % tolerance for price impact
-        uint256 idealOut = (amountIn * 997) / 1000;
+        uint256 idealOut = (amountIn * 995) / 1000;
         uint256 tolerance = idealOut / 1000;
         assertApproxEqAbs(amountOut, idealOut, tolerance);
     }
